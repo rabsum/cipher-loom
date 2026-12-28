@@ -3,17 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cipher-loom</title>
-  <meta name="description" content="Tactile daily substitution-cipher puzzle with live thread-weaving feedback, letter-frequency chart, and par-move scoring.">
+  <title>Cipher Loom — Daily Substitution Cipher Puzzle</title>
+  <meta name="description" content="Weave decoded letters across a daily substitution-cipher quote using live frequency bars, word locks, and tactile parchment controls.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%231f2a44'/%3E%3Cpath d='M8 12h20M8 18h20M8 24h20' stroke='%23e8d8b8' stroke-width='2'/%3E%3Cpath d='M12 8v20M18 8v20M24 8v20' stroke='%23b0822a' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>cipher-loom</h1>
-    <p id="tagline">Tactile daily substitution-cipher puzzle with live thread-weaving feedback, letter-frequency chart, and par-move scoring.</p>
-    <canvas id="stage" width="640" height="400" aria-label="app canvas"></canvas>
-    <p class="hint">Starter scaffold. Implementation in progress.</p>
+  <header class="atelier-bar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" rx="7" fill="#1f2a44"/>
+        <path d="M9 12h18M9 18h18M9 24h18" stroke="#f4efe6" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 9v18M18 9v18M24 9v18" stroke="#d4a64a" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="3" fill="#a63a3a"/>
+      </svg>
+      <div>
+        <h1>Cipher Loom</h1>
+        <p class="subtitle">Daily Substitution Atelier</p>
+      </div>
+    </div>
+    <div class="hud-pills" aria-live="polite">
+      <span class="pill accent-pill" id="mode-pill">Daily</span>
+      <span class="pill">Moves <strong id="moves-val">0</strong></span>
+      <span class="pill">Hints <strong id="hints-val">3</strong></span>
+      <span class="pill">Decoded <strong id="progress-val">0/0</strong></span>
+    </div>
+  </header>
+
+  <main class="desk">
+    <section class="toolbar" aria-label="Puzzle controls">
+      <button type="button" class="btn" id="btn-mode" aria-label="Switch between Daily and Practice mode">Practice</button>
+      <button type="button" class="btn" id="btn-hint" aria-label="Reveal one unsolved letter">Hint</button>
+      <button type="button" class="btn" id="btn-undo" aria-label="Undo last assignment">Undo</button>
+      <button type="button" class="btn" id="btn-clear" aria-label="Clear current cipher">Clear</button>
+      <button type="button" class="btn" id="btn-sound" aria-pressed="false" aria-label="Toggle sound effects">SFX On</button>
+      <button type="button" class="btn primary hidden" id="btn-next">Next Quote</button>
+    </section>
+
+    <section class="sheet" aria-label="Cipher quote board">
+      <p id="status" class="status" role="status" aria-live="polite">Select a cipher tile and type a letter to weave it across every matching thread.</p>
+      <div id="loom" class="loom" role="group" aria-label="Encrypted quote letters"></div>
+      <p id="attribution" class="attribution hidden"></p>
+    </section>
+
+    <section class="freq-card" aria-label="Cipher letter frequency chart">
+      <div class="freq-head">
+        <h2>Letter Frequency</h2>
+        <span class="freq-note">Tap a bar to select that cipher glyph · English top: E T A O I N</span>
+      </div>
+      <svg id="freq-chart" class="freq-chart" viewBox="0 0 600 112" role="img" aria-label="Bar chart of cipher letter counts in this quote"></svg>
+    </section>
+
+    <section class="keyboard" id="keyboard" aria-label="Plaintext letter keyboard"></section>
+
+    <section class="stats-bar" aria-label="Player records and sharing">
+      <div class="stat"><span class="stat-k">Solved</span><strong id="st-solved">0</strong></div>
+      <div class="stat"><span class="stat-k">Streak</span><strong id="st-streak">0</strong></div>
+      <div class="stat"><span class="stat-k">Puzzle</span><strong id="st-puzzle">#1</strong></div>
+      <button type="button" class="btn primary" id="btn-share">Share</button>
+    </section>
   </main>
+
+  <footer class="desk-foot">
+    <span>Type A–Z or use the loom keyboard &middot; Backspace clears the active thread &middot; Zero external assets.</span>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
